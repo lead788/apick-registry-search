@@ -1,0 +1,47 @@
+{
+  "sampleKind": "lines",
+  "sampleFile": "sample.txt",
+  "sampleValues": [
+    "서울특별시 예시구 예시동 12"
+  ],
+  "sampleOptions": {},
+  "mock": {
+    "/rest/registry_realestate_search": {
+      "total": 1,
+      "targets": [
+        {
+          "index": 1,
+          "pin": "11000000000001",
+          "kind": "건물",
+          "address": "서울특별시 예시구 예시동 12",
+          "road_address": "서울특별시 예시구 예시로 123",
+          "status": "열람가능"
+        }
+      ],
+      "cost": 40
+    }
+  },
+  "expect": {
+    "고유번호": "11000000000001",
+    "상태": "열람가능"
+  },
+  "expectedRows": [
+    {
+      "입력값": "서울특별시 예시구 예시동 12",
+      "순번": 1,
+      "고유번호": "11000000000001",
+      "종류": "건물",
+      "주소": "서울특별시 예시구 예시동 12",
+      "도로명주소": "서울특별시 예시구 예시로 123",
+      "상태": "열람가능",
+      "처리상태": "완료"
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/registry_realestate_search"
+  ],
+  "expectedFirstParams": {
+    "query": "서울특별시 예시구 예시동 12",
+    "page": "1"
+  }
+}

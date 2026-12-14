@@ -1,0 +1,78 @@
+{
+  "id": "apick-registry-search",
+  "bin": "registry-search",
+  "title": "부동산 등기 대상 검색",
+  "description": "주소·건물명으로 열람 가능한 등기 대상을 검색해 고유번호·종류·상태를 표로 보여 줍니다.",
+  "usage": "<파일.txt|값...>",
+  "input": {
+    "type": "lines",
+    "normalize": "trim"
+  },
+  "options": [
+    {
+      "name": "page",
+      "help": "쪽 번호",
+      "default": "1"
+    }
+  ],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/registry_realestate_search",
+      "params": {
+        "query": "{input}",
+        "page": "{opt.page}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "순번",
+      "path": [
+        "index"
+      ],
+      "fmt": "num"
+    },
+    {
+      "name": "고유번호",
+      "path": [
+        "pin"
+      ]
+    },
+    {
+      "name": "종류",
+      "path": [
+        "kind"
+      ]
+    },
+    {
+      "name": "주소",
+      "path": [
+        "address"
+      ]
+    },
+    {
+      "name": "도로명주소",
+      "path": [
+        "road_address"
+      ]
+    },
+    {
+      "name": "상태",
+      "path": [
+        "status"
+      ]
+    }
+  ],
+  "rows": {
+    "path": [
+      "targets"
+    ]
+  },
+  "summary": [
+    {
+      "type": "count_by",
+      "col": "상태"
+    }
+  ]
+}
